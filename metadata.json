@@ -1,0 +1,6 @@
+{
+  "name": "Campus Second-hand Market",
+  "description": "An exclusive, verified, and intelligent campus second-hand trading platform featuring school email login, live chat, interactive review systems, graduation clearance, and AI-powered smart listing generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

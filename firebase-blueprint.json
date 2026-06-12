@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with university student verification status",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "number" },
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "transaction_count": { "type": "number" },
+        "avatar": { "type": "string" },
+        "meetup_location": { "type": "string" },
+        "preferred_time": { "type": "string" },
+        "show_full_name": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Product": {
+      "title": "Product Listing",
+      "description": "Campus second-hand product listing details",
+      "type": "object",
+      "properties": {
+        "product_id": { "type": "number" },
+        "seller_id": { "type": "number" },
+        "seller_uid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["販售中", "已預訂", "面交中", "已售出", "已下架"] },
+        "meetup_location": { "type": "string" },
+        "image": { "type": "string" },
+        "is_negotiable": { "type": "boolean" },
+        "condition": { "type": "string", "enum": ["全新", "九成新", "八成新以下"] },
+        "is_graduation_sale": { "type": "boolean" },
+        "urgent": { "type": "boolean" },
+        "created_at": { "type": "string" },
+        "views": { "type": "number" },
+        "likes": { "type": "number" }
+      },
+      "required": ["title", "price", "seller_uid"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Direct message between two users",
+      "type": "object",
+      "properties": {
+        "message_id": { "type": "number" },
+        "sender_id": { "type": "number" },
+        "sender_uid": { "type": "string" },
+        "receiver_id": { "type": "number" },
+        "receiver_uid": { "type": "string" },
+        "content": { "type": "string" },
+        "send_time": { "type": "string" },
+        "is_read": { "type": "boolean" }
+      },
+      "required": ["sender_uid", "receiver_uid", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles indexed by UID or user_id"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "All second hand product listings"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chats messages"
+    }
+  }
+}
